@@ -175,3 +175,298 @@ void shuffleDictionary(Dictionary dict){
 
 	free(polje);
 }
+
+
+//==================================================
+// OBRISI ELEMENTE
+//==================================================
+
+//Obrisi najduzu listu, tj. koja ima najvise slova
+void obrisiNajduzu(Dictionary dict) {
+	Word* p = dict->next;
+	Word* prijasnji = dict;
+
+	Word* najduza = p;
+	Word* prijasnjaNajduza = dict;
+
+	while (p != NULL) {
+		if (strlen(najduza->word) < strlen(p->word)) {
+			najduza = p;
+			prijasnjaNajduza = prijasnji;
+		}
+
+		prijasnji = p;
+		p = p->next;
+	}
+
+	prijasnjaNajduza->next = najduza->next;
+
+	free(najduza->word);
+	free(najduza);
+}
+
+//Obrisi listu koja ima najvise ponavljanja
+void obrisiSNajPonavljanja(Dictionary dict) {
+	Word* p = dict->next;
+	Word* prethodni = dict;
+
+	Word* max = p;
+	Word* maxPrethodni = dict;
+
+	while (p != NULL) {
+		if (p->count > max->count) {
+			max = p;
+			maxPrethodni = prethodni;
+		}
+
+		prethodni = p;
+		p = p->next;
+	}
+
+	maxPrethodni->next = max->next;
+
+	free(max->word);
+	free(max);
+}
+
+
+//obrisi 2. I 3. Element
+void obrisiDrTr(Dictionary dict) {
+	Word* p = dict->next;	//jer prvi element ostaje
+
+	Word* brisi1 = p->next;
+	Word* brisi2 = brisi1->next;
+
+	p->next = brisi2->next;
+
+	free(brisi1->word);
+	free(brisi1);
+
+	free(brisi2->word);
+	free(brisi2);
+}
+
+
+//Izbrisi predzadnja 2 elementa
+void izbrisiZadnja2(Dictionary dict) {
+	int brojac = 0;
+	Word* p = dict->next;
+
+	while (p != NULL) {	//trazimo koliko ima elemenata
+		brojac++;
+		p = p->next;
+	}
+
+	p = dict;
+
+	for (int i = 0; i < brojac - 2; i++) {
+		p = p->next;
+	}
+
+	Word* obrisi = p->next;
+	p->next = NULL;
+
+	while (obrisi != NULL) {
+		Word* tmp = obrisi;
+		obrisi = obrisi->next;
+
+		free(tmp->word);
+		free(tmp);
+	}
+}
+
+
+
+
+
+//==================================================
+// ZAMJENI X i Y ELEMENTE
+//==================================================
+
+//Prebaci zadnji element na pocetak liste
+void zadnjiNaPrvo(Dictionary dict) {
+	Word* prijasnji = dict;
+	Word* zadnji = dict->next;
+
+	while (zadnji->next != NULL) {
+		prijasnji = zadnji;
+		zadnji = zadnji->next;
+	}
+
+	prijasnji->next = NULL;
+	zadnji->next = dict->next;
+	dict->next = zadnji;
+}
+
+
+//Prebaci zadnji element na predzadnje mjesto
+void zamjeniZadnjiIPredzanji(Dictionary dict) {
+	Word* prijasnji = dict;
+	Word* predzadnji = dict->next;
+
+	while (predzadnji->next->next != NULL) {
+		prijasnji = prijasnji->next;
+		predzadnji = predzadnji->next;
+	}
+
+	Word* zadnji = predzadnji->next;
+
+	prijasnji->next = zadnji;
+	zadnji->next = predzadnji;
+	predzadnji->next = NULL;
+}
+
+
+
+
+
+//==================================================
+// DODAJ ELEMENT NA "X" MJESTO
+//==================================================
+
+//Dodaj element na prvo mjesto
+void dodajNaPrvo(Dictionary dict, char* str) {
+	Word* novi = malloc(sizeof(Word));
+	novi->word = malloc(strlen(str) + 1);
+	strcpy(novi->word, str);
+	novi->count = 1;
+
+	novi->next = dict->next;
+	dict->next = novi;
+}
+
+
+//Dodaj element na drugo mjesto
+void dodajNaDrugo(Dictionary dict, char* str) {
+	Word* p = dict->next;
+
+	Word* novi = malloc(sizeof(Word));
+	novi->word = malloc(strlen(str) + 1);
+	strcpy(novi->word, str);
+	novi->count = 1;
+
+	novi->next = p->next;
+	p->next = novi;
+}
+
+
+//Dodaj element na deseto mjesto
+void dodajNaDeseto(Dictionary dict, char* str) {
+	int brojac = 1;
+	Word* p = dict->next;
+
+	while (brojac != 9) {
+		p = p->next;
+		brojac++;
+	}
+
+	Word* novi = malloc(sizeof(Word));
+	novi->word = malloc(strlen(str) + 1);
+	strcpy(novi->word, str);
+	novi->count = 1;
+
+	novi->next = p->next;
+	p->next = novi;
+
+}
+
+
+//Dodaj element na peto od kraja
+void dodajPetPrijeKraja(Dictionary dict, char* str) {
+	int brojac = 1;
+	Word* p = dict->next;
+
+	while (p->next != NULL) {
+		p = p->next;
+		brojac++;
+	}
+
+	Word* novi = malloc(sizeof(Word));
+	novi->word = malloc(strlen(str) + 1);
+	strcpy(novi->word, str);
+	novi->count = 1;
+
+	p = dict;
+	for (int i = 0; i < brojac - 5; i++) {
+		p = p->next;
+	}
+
+	novi->next = p->next;
+	p->next = novi;
+}
+
+
+//Dodaj element na prezadnje mjesto
+void dodajPredzadnje(Dictionary dict, char* str) {
+	Word* p = dict;
+
+	while (p->next->next != NULL) { //trazimo predzadnjeg
+		p = p->next;
+	}
+
+	Word* novi = malloc(sizeof(Word)); //kreiramo novog
+	novi->word = malloc(strlen(str) + 1);
+	strcpy(novi->word, str);
+	novi->count = 1;
+
+	novi->next = p->next;	//umecemo ga
+	p->next = novi;
+}
+
+
+//Dodaj element na zadnje mjesto
+void dodajNaZadnje(Dictionary dict, char* str) {
+	Word* p = dict->next;
+
+	while (p->next != NULL) {
+		p = p->next;
+	}
+
+	Word* novi = malloc(sizeof(Word));
+	novi->word = malloc(strlen(str) + 1);
+	strcpy(novi->word, str);
+	novi->count = 1;
+
+	novi->next = p->next;
+	p->next = novi;
+}
+
+
+void dodajXprijeT(Dictionary dict, char* str) {
+	Word* p = dict;
+
+	while (p->next != NULL) {
+		if (p->next->word[0] == 't')
+			break;
+
+		p = p->next;
+	}
+
+	Word* novi = malloc(sizeof(Word));
+	novi->word = malloc(strlen(str) + 1);
+	strcpy(novi->word, str);
+	novi->count = 1;
+
+	novi->next = p->next;
+	p->next = novi;
+}
+
+
+void dodajXNaPocetak(Dictionary dict) {
+	Word* p = dict->next;
+
+	while (p != NULL) {
+		if (p->word[0] == 't') {
+			char* novaRijec = malloc(strlen(p->word) + 2);
+			novaRijec[0] = 'x';
+			strcpy(novaRijec + 1, p->word);
+
+			free(p->word);
+			p->word = novaRijec;
+			return;
+		}
+
+		p = p->next;
+	}
+}
+
