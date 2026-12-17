@@ -24,6 +24,8 @@ void destroy(Dictionary dict);
 
 //////////////////////////////////////////////////
 
+int filter(Word* w);
+
 void filterDictionary(Dictionary dict, int (*filter)(Word *w));
 
 void splitDictionary(Dictionary dict, Dictionary *a, Dictionary *b, int (*split)(Word *w));
@@ -33,6 +35,69 @@ Dictionary copyDictionary(Dictionary dict);
 void shuffleDictionary(Dictionary dict);
 
 
-int filter(Word* w);
+
+
+//==================================================
+// DODAJ ELEMENT NA "X" MJESTO
+//==================================================
+
+//na predzanje mjesto dodaj 2 elementa
+void dodajPredzadnje(Dictionary dict, char* str);
+
+
+void dodajXprijeT(Dictionary dict, char* str);
+
+//Dodaj element na prvo mjesto
+void dodajNaPrvo(Dictionary dict, char* str);
+
+//Dodaj element na drugo mjesto
+void dodajNaDrugo(Dictionary dict, char* str);
+
+//Dodaj element na deseto mjesto
+void dodajNaDeseto(Dictionary dict, char* str);
+
+//Dodaj element na zadnje mjesto
+void dodajNaZadnje(Dictionary dict, char* str);
+
+void dodajPetPrijeKraja(Dictionary dict, char* str);
+
+void dodajXNaPocetak(Dictionary dict);
+
+
+
+
+
+//==================================================
+// ZAMJENI X i Y ELEMENTE
+//==================================================
+
+void zamjeniZadnjiIPredzanji(Dictionary dict);
+
+void zadnjiNaPrvo(Dictionary dict);
+
+
+
+
+
+//==================================================
+// OBRISI ELEMENTE
+//==================================================
+
+//Izbrisi zadnja 2 elementa
+void izbrisiZadnja2(Dictionary dict);
+
+//Obrisat drugi i treci element
+void obrisiDrTr(Dictionary dict);
+
+//Obrisat listu s najvise ponavljanja
+void obrisiSNajPonavljanja(Dictionary dict);
+
+//Obrisat najdulju listu
+void obrisiNajduzu(Dictionary dict);
+
+
+
+
 
 #endif
+
